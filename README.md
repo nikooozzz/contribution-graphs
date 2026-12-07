@@ -1,4 +1,4 @@
-# Contribution Graph Service
+# Contribution Graphs
 
 [![Docs](https://img.shields.io/badge/docs-nikooozzz.github.io-blue?logo=readthedocs)](https://nikooozzz.github.io/contribution-graphs/)
 
@@ -22,7 +22,7 @@ Here is a live graph for `nikooozzz`:
 
 ### Configuration
 
-Adapters are selectable with the `sources` parameter, and usernames can be set per adapter (for example `gitlab_user`). See the [configuration documentation](https://nikooozzz.github.io/contribution-graphs/configuration/) for all options.
+Adapters are selectable with the `sources` parameter, and usernames can be set per adapter (for example `gitlab_user`). See the [configuration documentation](docs/configuration.md) for all options.
 
 ## Installation
 
@@ -43,6 +43,6 @@ npm run deploy
 
 ## Contributing
 
-I appreciate any help with making this functional, whether it is through reporting bugs or making Pull Requests. Please make sure to read the [CONTRIBUTING](https://nikooozzz.github.io/contribution-graphs/CONTRIBUTING/) file for guidelines on how to contribute.
+I appreciate any help with making this functional, whether it is through reporting bugs or making Pull Requests. Please make sure to read the [CONTRIBUTING](docs/CONTRIBUTING.md) file for guidelines on how to contribute.
 
 I've also written a [ROADMAP](docs/ROADMAP.md) file to track long-term plans for upcoming versions.
