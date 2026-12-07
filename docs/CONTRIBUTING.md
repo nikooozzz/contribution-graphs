@@ -52,4 +52,4 @@ New contribution sources are the most useful kind of contribution. Look at an ex
 
 ## Licensing
 
-By contributing, you agree that your contributions will be licensed under the repository's license.
+Contribution Graphs is licensed under the [GNU Affero General Public License v3.0](https://github.com/nikooozzz/contribution-graphs/blob/main/LICENSE). By contributing, you agree that your contributions will be licensed under the AGPL-3.0 as well.
