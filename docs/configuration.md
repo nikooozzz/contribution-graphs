@@ -1,14 +1,14 @@
-# Quick Start
+# Configuration
 
 `contribution-graphs` can be customised in multiple ways.
 
 ## Setting Your Username
 
-The `user` parameter works as the general username search across adapters, and is required for the service to respond with a valid graph. 
+The `user` parameter works as the general username search across adapters, and is required for the service to respond with a valid graph.
 
 ```text
 https://api.nikoware.com/v1/contribution-graphs/?sources=github,gitlab&user=ThePrimagen
-``` 
+```
 *This URL fetches all contributions made by the user ThePrimagen across GitHub and GitLab*
 
 ### Adapter-Specific Usernames

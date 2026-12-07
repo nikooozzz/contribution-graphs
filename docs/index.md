@@ -1,17 +1,9 @@
-# Welcome to MkDocs
+# Contribution Graphs
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+Contribution Graphs is a service that generates embeddable contribution graphs from multiple sources: GitHub, GitLab, the Arch User Repository (AUR) and HuggingFace.
 
-## Commands
+Point the service at your username and embed the returned SVG in any markdown document, for example your GitHub profile README.
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
-
-## Project layout
-
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+- **Quick start:** see [Configuration](configuration.md) for the `user` and `sources` parameters.
+- **API base URL:** `https://api.nikoware.com/v1/contribution-graphs`
+- **Source code:** [github.com/nikooozzz/contribution-graphs](https://github.com/nikooozzz/contribution-graphs)
