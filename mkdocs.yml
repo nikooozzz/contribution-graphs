@@ -1,0 +1,7 @@
+site_name: Contribution Graphs
+theme: readthedocs
+nav:
+  - Home: index.md
+  - Privacy: PRIVACY_POLICY.md
+  - Contributing: CONTRIBUTING.md
+  - Configuration: configuration.md
