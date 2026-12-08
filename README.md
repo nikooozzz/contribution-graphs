@@ -22,7 +22,7 @@ Here is a live graph for `nikooozzz`:
 
 ### Configuration
 
-Adapters are selectable with the `sources` parameter, and usernames can be set per adapter (for example `gitlab_user`). See the [configuration documentation](docs/configuration.md) for all options.
+Adapters are selectable with the `sources` parameter. See the [configuration documentation](docs/configuration.md) for all options.
 
 ## Installation
 

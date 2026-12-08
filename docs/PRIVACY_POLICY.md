@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 This policy describes how the Contribution Graphs service ("the service", available at `api.nikoware.com`) handles information when you request a contribution graph.
 
@@ -12,7 +12,7 @@ The service is a stateless Cloudflare Worker that generates an embeddable SVG co
 
 The service does not require accounts, does not use cookies, and does not track users. When you request a graph, the service processes:
 
-- **Query parameters** you supply, such as `user`, `sources`, `gitlab_user`, `aur_author` and `nocache`. These are typically public usernames, not private personal data.
+- **Query parameters** you supply, such as `user`, `sources`, `aur_author` and `nocache`. These are typically public usernames, not private personal data.
 - **The request URL itself**, which is used as the cache key and may include the parameters above.
 
 The service does **not** collect names, email addresses, passwords, payment details, or the contents of any private repository. It reads only public, aggregated contribution data.
