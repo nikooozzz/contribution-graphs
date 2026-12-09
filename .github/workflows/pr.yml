@@ -3,8 +3,26 @@ name: CI
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.js'
+      - 'tsconfig.json'
+      - 'wrangler.jsonc'
+      - '.github/workflows/pr.yml'
   pull_request:
     branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.js'
+      - 'tsconfig.json'
+      - 'wrangler.jsonc'
+      - '.github/workflows/pr.yml'
 
 jobs:
   test:
