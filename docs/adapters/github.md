@@ -4,13 +4,12 @@
 
 ## What counts as activity
 
-The GitHub adapter reads your **contribution calendar** through the GitHub GraphQL API. This is the same data that powers the contribution graph on your GitHub profile, so a day counts whenever GitHub counts it: commits, pull requests, issues, discussions and reviews on public repositories.
+Anything GitHub counts on your public profile: commits, pull requests, issues, discussions and reviews on public repositories. This is the same data as the contribution graph on your GitHub profile page.
 
-Important characteristics:
+Two things to keep in mind:
 
-- Only activity visible on your public profile is included. Contributions to private repositories are counted only if you have opted in to showing private contributions on your profile.
-- The calendar covers roughly the **last 12 months**, so the graph shows the past year, not all-time history.
-- The `user` parameter must match your GitHub **login** (not your display name).
+- Private repository activity only shows up if you have opted in to showing private contributions on your profile.
+- The graph covers roughly the **last 12 months**, not all-time history.
 
 ## Embed example
 
@@ -24,14 +23,17 @@ Since `github` is the default source, the `sources` parameter can be omitted:
 ![My GitHub contributions](https://api.nikoware.com/v1/contribution-graphs?user=octocat)
 ```
 
-## Rate limits
+## Things to know
 
-- Unauthenticated GraphQL requests are heavily rate-limited (50 points/hour per IP), and each graph request costs at least 1 point. With a configured `GITHUB_TOKEN` (a fine-grained PAT or classic token with no extra scopes needed), the limit rises to 5,000 points/hour.
-- The service itself caches responses for up to 4 hours on the edge, so repeat views of your graph generally do not consume upstream rate limit.
-- If you self-host the worker, set `GITHUB_TOKEN` as a Wrangler secret for comfortable limits.
+Repeat views of your graph are served from the service's cache for up to 4 hours, so embedding the graph is cheap and your profile page won't hammer GitHub. If you self-host the worker, setting a `GITHUB_TOKEN` is recommended so the service doesn't run into GitHub's anonymous limits.
 
-## Environment configuration
+<details>
+<summary>Technical details</summary>
+
+The adapter calls the GitHub GraphQL API (`contributionsCollection.contributionCalendar`), which costs at least 1 rate-limit point per request. Unauthenticated requests get 50 points/hour per IP; a fine-grained PAT or classic token (no extra scopes needed) raises this to 5,000 points/hour. The service identifies itself with a static User-Agent and sends the token as a Bearer token when configured.
 
 | Secret | Required | Purpose |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | no | Raises the GraphQL rate limit for the service's lookups |
+
+</details>

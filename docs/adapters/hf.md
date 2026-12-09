@@ -4,13 +4,12 @@
 
 ## What counts as activity
 
-The HuggingFace adapter lists your public **models, datasets and Spaces** through the HuggingFace Hub API, and counts each artifact on the day it was last modified (falling back to its creation date). A contribution is therefore "something of yours was created or updated on that day".
+Your public **models, datasets and Spaces** on HuggingFace. An artifact counts on the day it was created or last updated, so uploading a model, updating a model card or pushing a new Space version all show as activity.
 
-Important characteristics:
+Two things to keep in mind:
 
-- Updating a model card, uploading a revision, or pushing a new Space version all move the artifact's `lastModified` timestamp, so re-uploads show as activity.
-- Only the most recent modification per artifact is known to the API, so the graph shows when artifacts were last touched, not every intermediate push.
-- The `user` parameter is your HuggingFace **username or organization name**.
+- HuggingFace only reports when an artifact was last touched, not every intermediate push, so the graph shows "something happened on this day" rather than every step.
+- The `user` parameter is your HuggingFace username or organization name.
 
 ## Embed example
 
@@ -18,14 +17,17 @@ Important characteristics:
 ![My HuggingFace activity](https://api.nikoware.com/v1/contribution-graphs?sources=hf&user=octocat)
 ```
 
-## Rate limits
+## Things to know
 
-- The HuggingFace Hub API is rate-limited per IP for unauthenticated requests, with fair-use limits that are comfortable for this workload (3 calls per graph: one each for models, datasets and Spaces).
-- A configured `HUGGINGFACE_TOKEN` (a user access token with read access) provides higher, authenticated limits.
-- Results are served from the service's 4-hour edge cache afterwards.
+The adapter works without any setup, and repeat views are served from the service's cache for up to 4 hours. If you self-host the worker, a read-only HuggingFace access token gives the service more comfortable limits.
 
-## Environment configuration
+<details>
+<summary>Technical details</summary>
+
+The adapter calls the HuggingFace Hub API once each for models, datasets and Spaces (3 calls per graph) and reads each artifact's `lastModified` (falling back to `createdAt`) timestamp. Unauthenticated requests are rate-limited per IP with fair-use limits; a user access token with read access provides higher, authenticated limits, sent as a Bearer token when configured.
 
 | Secret | Required | Purpose |
 | --- | --- | --- |
 | `HUGGINGFACE_TOKEN` | no | Read-only access token for higher Hub API limits |
+
+</details>

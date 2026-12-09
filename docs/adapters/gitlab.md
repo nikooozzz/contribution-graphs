@@ -4,13 +4,12 @@
 
 ## What counts as activity
 
-The GitLab adapter resolves your username to a GitLab user ID, then counts **public user events** from the GitLab events API. Each event (push, merge request, issue, comment, and so on) counts as one contribution on the day it happened.
+Public activity events on GitLab: pushes, merge requests, issues, comments and similar actions, each counting once on the day it happened.
 
-Important characteristics:
+Two things to keep in mind:
 
-- Only events visible without authentication are counted, so activity in private projects is not included.
-- The events endpoint currently returns the most recent page of events (`per_page=100`), which means the graph reflects your **recent activity** rather than a full year of history. Expect fewer, more recent data points than the GitHub adapter provides.
-- The `user` parameter must match your GitLab **username**.
+- Only activity in public projects is counted.
+- The graph shows your **recent activity** rather than a full year of history, because the adapter reads the most recent page of events only.
 
 ## Embed example
 
@@ -24,13 +23,17 @@ To combine GitHub and GitLab in one graph:
 ![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat)
 ```
 
-## Rate limits
+## Things to know
 
-- Unauthenticated GitLab API access allows up to 500 requests per minute per IP, which is generous for this use case. A configured `GITLAB_TOKEN` (personal access token with `read_api` scope) raises this and avoids shared-IP throttling.
-- Each graph request uses 2 upstream calls: one to resolve the username, one to fetch events. Both are served from the service's 4-hour edge cache afterwards.
+GitLab's anonymous limits are generous, so the adapter works fine without any setup, and results are served from the service's cache for up to 4 hours afterwards. If you self-host the worker, a read-only GitLab token makes the lookups more reliable.
 
-## Environment configuration
+<details>
+<summary>Technical details</summary>
+
+The adapter makes two upstream calls per graph: one to resolve the username to a user ID (`GET /users?username=`), one to fetch events (`GET /users/:id/events?per_page=100`). Unauthenticated GitLab API access allows up to 500 requests per minute per IP; a personal access token with the `read_api` scope raises this and avoids shared-IP throttling. The token is sent as `PRIVATE-TOKEN` when configured.
 
 | Secret | Required | Purpose |
 | --- | --- | --- |
 | `GITLAB_TOKEN` | no | `read_api` personal access token for higher, more reliable rate limits |
+
+</details>
