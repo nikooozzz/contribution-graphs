@@ -19,3 +19,5 @@ https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=ThePr
 - `gitlab` for contributions to GitLab repositories
 - `aur` for contributions to the Arch User Repository (supports `aur_author` for a username different from `user`)
 - `hf` for contributions to HuggingFace
+
+Each adapter has its own documentation page describing what counts as activity, a copy-pasteable embed example and rate-limit notes: [GitHub](adapters/github.md), [GitLab](adapters/gitlab.md), [AUR](adapters/aur.md) and [HuggingFace](adapters/hf.md).
