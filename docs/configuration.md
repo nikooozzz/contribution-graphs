@@ -11,16 +11,17 @@ https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=ThePr
 ```
 *This URL fetches all contributions made by the user ThePrimagen across GitHub and GitLab*
 
-### Adapter-Specific Usernames
+### Different usernames on different platforms
 
-If your username differs between platforms, each adapter can be pointed at its own username with a per-adapter parameter named after the source: `github_user`, `gitlab_user`, `aur_user` and `hf_user`.
+If your username is not the same everywhere, you can tell each platform which name to use. Add the platform's name plus `_user` to the URL, for example `gitlab_user`.
 
 ```text
 https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=ThePrimagen&gitlab_user=ThePrimagenGitLab
 ```
-*This URL fetches contributions made by the user ThePrimagen on GitHub as well as contributions made by the user ThePrimagenGitLab on GitLab*
+*GitHub looks up ThePrimagen, GitLab looks up ThePrimagenGitLab*
 
-Any adapter without a specific parameter falls back to the shared `user` value. The AUR adapter additionally supports `aur_author`, which filters package commits by committer name (see the AUR adapter page).
+Platforms you don't mention just use the regular `user` name. The available parameters are `github_user`, `gitlab_user`, `aur_user` and `hf_user`.
+
 
 ## Configuring Sources
 

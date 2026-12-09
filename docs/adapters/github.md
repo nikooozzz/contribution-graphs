@@ -23,6 +23,15 @@ Since `github` is the default source, the `sources` parameter can be omitted:
 ![My GitHub contributions](https://api.nikoware.com/v1/contribution-graphs?user=octocat)
 ```
 
+## Using a different username
+
+If your username on this platform is not the same as the one you use elsewhere, add `github_user` to the URL with that username. The rest of the graph keeps using the normal `user` value.
+
+```markdown
+![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat&github_user=MyOtherGitHubName)
+```
+
+
 ## Things to know
 
 Repeat views of your graph are served from the service's cache for up to 4 hours, so embedding the graph is cheap and your profile page won't hammer GitHub. If you self-host the worker, setting a `GITHUB_TOKEN` is recommended so the service doesn't run into GitHub's anonymous limits.

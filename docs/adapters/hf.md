@@ -17,6 +17,15 @@ Two things to keep in mind:
 ![My HuggingFace activity](https://api.nikoware.com/v1/contribution-graphs?sources=hf&user=octocat)
 ```
 
+## Using a different username
+
+If your username on this platform is not the same as the one you use elsewhere, add `hf_user` to the URL with that username. The rest of the graph keeps using the normal `user` value.
+
+```markdown
+![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat&hf_user=MyOrgOrName)
+```
+
+
 ## Things to know
 
 The adapter works without any setup, and repeat views are served from the service's cache for up to 4 hours. If you self-host the worker, a read-only HuggingFace access token gives the service more comfortable limits.

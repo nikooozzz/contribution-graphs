@@ -23,6 +23,17 @@ To combine GitHub and GitLab in one graph:
 ![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat)
 ```
 
+## Using a different username
+
+If your username on this platform is not the same as the one you use elsewhere, add `gitlab_user` to the URL with that username. The rest of the graph keeps using the normal `user` value.
+
+```markdown
+![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat&gitlab_user=MyGitLabName)
+```
+
+Without `gitlab_user` in this example, GitLab would be searched for `octocat` too, which is probably not you if your handles differ.
+
+
 ## Things to know
 
 GitLab's anonymous limits are generous, so the adapter works fine without any setup, and results are served from the service's cache for up to 4 hours afterwards. If you self-host the worker, a read-only GitLab token makes the lookups more reliable.
