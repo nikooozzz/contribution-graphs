@@ -30,3 +30,5 @@ Any adapter without a specific parameter falls back to the shared `user` value. 
 - `gitlab` for contributions to GitLab repositories
 - `aur` for contributions to the Arch User Repository (supports `aur_user` and the `aur_author` commit filter)
 - `hf` for contributions to HuggingFace
+
+Each adapter has its own documentation page describing what counts as activity, a copy-pasteable embed example and rate-limit notes: [GitHub](adapters/github.md), [GitLab](adapters/gitlab.md), [AUR](adapters/aur.md) and [HuggingFace](adapters/hf.md).
