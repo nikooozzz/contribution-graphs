@@ -1,8 +1,10 @@
 import { SourceAdapter, Env } from '../types';
+import { resolveUsername } from './username';
 
 export const githubAdapter: SourceAdapter = {
 	name: 'github',
-	async fetchActivity(user: string, env: Env): Promise<Record<string, number>> {
+	async fetchActivity(user: string, env: Env, urlParams?: URLSearchParams): Promise<Record<string, number>> {
+		const username = resolveUsername('github', user, urlParams);
 		const token = env?.GITHUB_TOKEN;
 
 		const headers: Record<string, string> = {
@@ -36,7 +38,7 @@ export const githubAdapter: SourceAdapter = {
 			headers,
 			body: JSON.stringify({
 				query,
-				variables: { username: user },
+				variables: { username },
 			}),
 		});
 
@@ -47,7 +49,7 @@ export const githubAdapter: SourceAdapter = {
 		const json: any = await response.json();
 
 		if (json.errors || !json.data?.user) {
-			throw new Error(`GitHub user "${user}" not found or API error.`);
+			throw new Error(`GitHub user "${username}" not found or API error.`);
 		}
 
 		const calendar = json.data.user.contributionsCollection.contributionCalendar;

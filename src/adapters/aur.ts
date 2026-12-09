@@ -1,10 +1,12 @@
 import { SourceAdapter, Env } from '../types';
+import { resolveUsername } from './username';
 
 export const aurAdapter: SourceAdapter = {
 	name: "aur",
 	async fetchActivity(user: string, _env: Env, urlParams?: URLSearchParams): Promise<Record<string, number>> {
+		const maintainer = resolveUsername('aur', user, urlParams);
 		const authorFilter = urlParams?.get('aur_author')?.toLowerCase() || '';
-		const url = `https://aur.archlinux.org/rpc/v5/search/${encodeURIComponent(user)}?by=maintainer`;
+		const url = `https://aur.archlinux.org/rpc/v5/search/${encodeURIComponent(maintainer)}?by=maintainer`;
 		const response = await fetch(url, {
 			headers: {
 				'User-Agent': 'Nikoware-Contribution-Graph-Worker',
