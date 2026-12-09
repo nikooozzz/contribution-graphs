@@ -5,3 +5,8 @@ nav:
   - Privacy: PRIVACY_POLICY.md
   - Contributing: CONTRIBUTING.md
   - Configuration: configuration.md
+  - Adapters:
+    - GitHub: adapters/github.md
+    - GitLab: adapters/gitlab.md
+    - AUR: adapters/aur.md
+    - HuggingFace: adapters/hf.md
