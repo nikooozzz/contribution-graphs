@@ -1,8 +1,10 @@
 import { SourceAdapter, Env } from '../types';
+import { resolveUsername } from './username';
 
 export const gitlabAdapter: SourceAdapter = {
 	name: 'gitlab',
-	async fetchActivity(user: string, env: Env): Promise<Record<string, number>> {
+	async fetchActivity(user: string, env: Env, urlParams?: URLSearchParams): Promise<Record<string, number>> {
+		const username = resolveUsername('gitlab', user, urlParams);
 		const token = env?.GITLAB_TOKEN;
 		const headers: Record<string, string> = {
 			'User-Agent': 'Nikoware-Contribution-Graph-Worker',
@@ -12,7 +14,7 @@ export const gitlabAdapter: SourceAdapter = {
 			headers['PRIVATE-TOKEN'] = token;
 		}
 
-		const userRes = await fetch(`https://gitlab.com/api/v4/users?username=${encodeURIComponent(user)}`, {
+		const userRes = await fetch(`https://gitlab.com/api/v4/users?username=${encodeURIComponent(username)}`, {
 			headers,
 		});
 
@@ -22,7 +24,7 @@ export const gitlabAdapter: SourceAdapter = {
 
 		const users: any[] = await userRes.json();
 		if (!users || users.length === 0) {
-			throw new Error(`GitLab user "${user}" not found.`);
+			throw new Error(`GitLab user "${username}" not found.`);
 		}
 
 		const userId = users[0].id;

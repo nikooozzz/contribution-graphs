@@ -1,8 +1,10 @@
 import { SourceAdapter, Env } from '../types';
+import { resolveUsername } from './username';
 
 export const huggingfaceAdapter: SourceAdapter = {
 	name: "huggingface",
-	async fetchActivity(user: string, env: Env): Promise<Record<string, number>> {
+	async fetchActivity(user: string, env: Env, urlParams?: URLSearchParams): Promise<Record<string, number>> {
+		const username = resolveUsername('hf', user, urlParams);
 		const token = env.HUGGINGFACE_TOKEN;
 		const headers: Record<string, string> = {
 			'User-Agent': 'Nikoware-Contribution-Graph-Worker',
@@ -13,9 +15,9 @@ export const huggingfaceAdapter: SourceAdapter = {
 		}
 
 		const endpoints = [
-			`https://huggingface.co/api/models?author=${encodeURIComponent(user)}&full=true`,
-			`https://huggingface.co/api/datasets?author=${encodeURIComponent(user)}&full=true`,
-			`https://huggingface.co/api/spaces?author=${encodeURIComponent(user)}&full=true`,
+			`https://huggingface.co/api/models?author=${encodeURIComponent(username)}&full=true`,
+			`https://huggingface.co/api/datasets?author=${encodeURIComponent(username)}&full=true`,
+			`https://huggingface.co/api/spaces?author=${encodeURIComponent(username)}&full=true`,
 		];
 
 		const activityMap: Record<string, number> = {};

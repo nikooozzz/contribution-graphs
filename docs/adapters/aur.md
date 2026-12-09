@@ -23,6 +23,17 @@ With a commit filter for multi-maintainer package bases:
 ![My AUR activity](https://api.nikoware.com/v1/contribution-graphs?sources=aur&user=octocat&aur_author=Octo Cat)
 ```
 
+## Using a different username
+
+If your username on this platform is not the same as the one you use elsewhere, add `aur_user` to the URL with that username. The rest of the graph keeps using the normal `user` value.
+
+```markdown
+![My contributions](https://api.nikoware.com/v1/contribution-graphs?sources=github,gitlab&user=octocat&aur_user=MyAURName)
+```
+
+On the AUR there is also `aur_author`, which does something different: it filters package commits by committer name. Use `aur_user` to pick whose packages to look at, and `aur_author` to narrow the commits within them.
+
+
 ## Things to know
 
 No token or setup is needed for the AUR. Graphs for users who maintain many packages take a little longer to build, since each maintained package's history is checked, but repeat views are served from the service's cache for up to 4 hours.
