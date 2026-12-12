@@ -38,9 +38,30 @@ describe('API error responses', () => {
 		const res = await worker.fetch(new Request(`${BASE}?nocache&user=nobody-here`), {} as any, {} as ExecutionContext);
 		expect(res.status).toBe(502);
 		expect(res.headers.get('Cache-Control')).toBe('no-store');
-		const body = await res.text();
-		expect(body.startsWith('Failed to fetch contributions from all requested sources (github: ')).toBe(true);
-		expect(body).toContain('nobody-here');
+		expect(await res.text()).toBe(
+			'Failed to fetch contributions from all requested sources (github: GitHub API error: Not Found)'
+		);
+	});
+
+	it('returns 502 when a source cannot find the requested user', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockImplementation(async (url: string) => {
+				if (url.includes('api.github.com/graphql')) {
+					return new Response(
+						JSON.stringify({ errors: [{ message: 'Could not resolve to a User with the login of nobody-here' }] }),
+						{ status: 200 }
+					);
+				}
+				return new Response(null, { status: 404, statusText: 'Not Found' });
+			})
+		);
+
+		const res = await worker.fetch(new Request(`${BASE}?nocache&user=nobody-here`), {} as any, {} as ExecutionContext);
+		expect(res.status).toBe(502);
+		expect(await res.text()).toBe(
+			'Failed to fetch contributions from all requested sources (github: GitHub user "nobody-here" not found or API error.)'
+		);
 	});
 
 	it('still returns a graph when at least one source succeeds', async () => {
