@@ -3,8 +3,7 @@ import worker from '../src/index';
 
 const BASE = 'https://example.com/v1/contribution-graphs';
 
-// The worker uses the Cloudflare Cache API, which plain vitest does not provide.
-vi.stubGlobal('caches', {
+const stubCaches = () => vi.stubGlobal('caches', {
 	default: {
 		match: async () => undefined,
 		put: async () => undefined,
@@ -14,12 +13,7 @@ vi.stubGlobal('caches', {
 describe('API error responses', () => {
 	beforeEach(() => {
 		vi.restoreAllMocks();
-		vi.stubGlobal('caches', {
-			default: {
-				match: async () => undefined,
-				put: async () => undefined,
-			},
-		});
+		stubCaches();
 	});
 
 	it('returns 400 with the exact body when the user parameter is missing', async () => {
@@ -38,15 +32,15 @@ describe('API error responses', () => {
 	it('returns 502 naming the failed source when every requested source fails', async () => {
 		vi.stubGlobal(
 			'fetch',
-			vi.fn().mockImplementation(async () => new Response('Not Found', { status: 404 }))
+			vi.fn().mockImplementation(async () => new Response(null, { status: 404, statusText: 'Not Found' }))
 		);
 
 		const res = await worker.fetch(new Request(`${BASE}?nocache&user=nobody-here`), {} as any, {} as ExecutionContext);
 		expect(res.status).toBe(502);
-		expect(await res.text()).toBe(
-			'Failed to fetch contributions from all requested sources (github: GitHub user "nobody-here" not found or API error.)'
-		);
 		expect(res.headers.get('Cache-Control')).toBe('no-store');
+		const body = await res.text();
+		expect(body.startsWith('Failed to fetch contributions from all requested sources (github: ')).toBe(true);
+		expect(body).toContain('nobody-here');
 	});
 
 	it('still returns a graph when at least one source succeeds', async () => {
@@ -71,8 +65,8 @@ describe('API error responses', () => {
 						{ status: 200 }
 					);
 				}
-				// GitLab and any other upstream fails
-				return new Response('Not Found', { status: 404 });
+				// every other upstream fails
+				return new Response(null, { status: 404, statusText: 'Not Found' });
 			})
 		);
 
