@@ -60,6 +60,7 @@ async function generateAndCacheGraph(cacheKey: Request, url: URL, env: Env): Pro
 		return errorResponse(400, `Invalid source(s): ${invalidSources.join(', ')}. Allowed: ${ALLOWED_SOURCES.join(', ')}`);
 	}
 
+	const failures: string[] = [];
 	const activityPromises = sources.map(async (sourceName) => {
 		const adapter = getAdapter(sourceName);
 		if (!adapter) return {};
@@ -67,11 +68,16 @@ async function generateAndCacheGraph(cacheKey: Request, url: URL, env: Env): Pro
 			return await adapter.fetchActivity(user, env, url.searchParams);
 		} catch (err) {
 			console.error(`Error fetching from ${sourceName}:`, err);
+			failures.push(`${sourceName}: ${err instanceof Error ? err.message : String(err)}`);
 			return {};
 		}
 	});
 
 	const results = await Promise.all(activityPromises);
+
+	if (failures.length === sources.length) {
+		throw new Error(`Failed to fetch contributions from all requested sources (${failures.join('; ')})`);
+	}
 
 	const mergedActivity: Record<string, number> = {};
 	for (const data of results) {
