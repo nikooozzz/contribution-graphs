@@ -6,7 +6,7 @@ The service responds with plain-text error bodies and stable messages, so client
 | --- | --- | --- |
 | `400` | `Missing "user" parameter` | The request had no `user` (or adapter-specific `<source>_user`) parameter. |
 | `400` | `Invalid source(s): <names>. Allowed: github, gitlab, aur, hf` | The `sources` parameter contained one or more unknown adapter names. |
-| `502` | <upstream error message> | Every requested adapter failed to return data. The body is the underlying adapter's error message. |
+| `502` | `Failed to fetch contributions from all requested sources (<source>: <message>; ...)` | Every requested adapter failed to return data. |
 
 ## The `400` responses
 
@@ -40,13 +40,15 @@ Fix the `sources` parameter. Unknown names are listed first, followed by the all
 
 ## The `502` response
 
-If every requested adapter fails, the worker responds with `502 Bad Gateway` and the underlying adapter error message verbatim, for example:
+If every requested adapter fails, the worker responds with `502 Bad Gateway` naming each failed source and its underlying error, for example:
 
-- `GitHub user "octocat" not found or API error.`
-- `GitLab user "octocat" not found.`
-- `AUR API error: Too Many Requests`
+```text
+Failed to fetch contributions from all requested sources (github: GitHub user "octocat" not found or API error.)
+```
 
-Common causes: a misspelled username, a username that does not exist on the requested platform, or upstream rate limiting. Retry after a moment if the message mentions rate limits; consider adding `nocache` while testing so a failed attempt is not retried from cache logic.
+Common causes: a misspelled username, a username that does not exist on the requested platform, or upstream rate limiting. Retry after a moment if the message suggests rate limiting.
+
+If only some sources fail, the graph is still rendered from the sources that succeeded, so a GitLab outage will not take down your GitHub-only data.
 
 ## Behaviour in embeds
 
